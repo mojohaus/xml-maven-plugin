@@ -1,5 +1,3 @@
-title: Use regular expressions to transform file names
-
 <!--
 Copyright 2005  The Apache Software Foundation
 

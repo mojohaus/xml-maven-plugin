@@ -1,5 +1,3 @@
-title: Common Goal Properties
-
 <!--
 Copyright 2005  The Apache Software Foundation
 

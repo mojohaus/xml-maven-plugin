@@ -1,5 +1,3 @@
-title: Checking, whether XML files are well formed
-
 <!--
 Copyright 2005  The Apache Software Foundation
 

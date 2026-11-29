@@ -1,5 +1,3 @@
-title: Setting a transformers output properties
-
 <!--
 Copyright 2005  The Apache Software Foundation
 
