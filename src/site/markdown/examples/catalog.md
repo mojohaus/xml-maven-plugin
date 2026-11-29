@@ -1,5 +1,3 @@
-title: Catalog files
-
 <!--
 Copyright 2011  The Apache Software Foundation
 

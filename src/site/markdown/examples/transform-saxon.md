@@ -1,5 +1,3 @@
-title: Using an alternative XSLT processor
-
 <!--
 Copyright 2005  The Apache Software Foundation
 

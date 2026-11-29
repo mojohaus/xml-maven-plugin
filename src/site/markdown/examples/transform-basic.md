@@ -1,5 +1,3 @@
-title: Transforming XML files by applying an XSLT stylesheet
-
 <!--
 Copyright 2005  The Apache Software Foundation
 

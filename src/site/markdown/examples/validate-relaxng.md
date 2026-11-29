@@ -1,5 +1,3 @@
-title: Checking whether XML files match a RelaxNG schema
-
 <!--
 Copyright 2005  The Apache Software Foundation
 
@@ -16,7 +14,7 @@ See the License for the specific language governing permissions and
 limitations under the License.
 -->
 
-# Check whether XML files matching a RelaxNG schema
+# Checking whether XML files match a RelaxNG schema
 
 The following configuration snippet would check whether all files in the directory `src/main/relaxng` are matching the schema `src/main/schema.rng`. Note that an additional library is required to support RelaxNG validation: this example uses Jing, and names its `SchemaFactory` explicitly. To validate against a schema in RelaxNG compact syntax, use `com.thaiopensource.relaxng.jaxp.CompactSyntaxSchemaFactory` and the schema language `http://www.iana.org/assignments/media-types/application/relax-ng-compact-syntax`.
 

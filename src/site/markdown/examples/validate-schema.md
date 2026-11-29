@@ -1,5 +1,3 @@
-title: Checking whether XML files are matching an XML Schema
-
 <!--
 Copyright 2005  The Apache Software Foundation
 

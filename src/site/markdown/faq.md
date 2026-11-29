@@ -1,5 +1,3 @@
-title: XML Maven Plugin FAQ
-
 <!--
 Copyright 2006 The Apache Software Foundation.
 

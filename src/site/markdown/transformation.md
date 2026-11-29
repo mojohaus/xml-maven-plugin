@@ -1,5 +1,3 @@
-title: Transforming XML files
-
 <!--
 Copyright 2005  The Apache Software Foundation
 
