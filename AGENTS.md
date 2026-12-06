@@ -55,7 +55,7 @@ what the code and the POMs do not make obvious.
 
 ## Dependencies
 
-- Deliberate pins in `.github/dependabot.yml`: `maven-compat`, `maven-core` and `maven-plugin-api`
+- Deliberate pins in `.github/dependabot.yml`: `maven-core` and `maven-plugin-api`
   stay below 3.10.0, because the plugin baseline is the Maven 3.9.x line, and `plexus-xml` stays
   below 4.0.0, because 4.x depends on the Maven 4 XML API.
 
