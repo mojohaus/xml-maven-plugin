@@ -313,7 +313,7 @@ public class ValidateMojo extends AbstractXmlMojo {
             }
             List<ValidationErrorHandler.ErrorRecord> errorRecords = errorHandler.getErrors();
             if (!errorRecords.isEmpty()) {
-                final StringBuffer message = new StringBuffer();
+                final StringBuilder message = new StringBuilder();
                 for (ValidationErrorHandler.ErrorRecord error : errorRecords) {
                     appendMessage(message, error);
                 }
@@ -328,7 +328,7 @@ public class ValidateMojo extends AbstractXmlMojo {
         }
     }
 
-    private void appendMessage(StringBuffer messageBuffer, ValidationErrorHandler.ErrorRecord error) {
+    private void appendMessage(StringBuilder messageBuffer, ValidationErrorHandler.ErrorRecord error) {
         SAXParseException e = error.getException();
         final String publicId = e.getPublicId();
         final String systemId = e.getSystemId();
@@ -338,7 +338,7 @@ public class ValidateMojo extends AbstractXmlMojo {
         if (publicId == null && systemId == null && lineNum == -1 && colNum == -1) {
             location = "";
         } else {
-            final StringBuffer loc = new StringBuffer();
+            final StringBuilder loc = new StringBuilder();
             String sep = "";
             if (publicId != null) {
                 loc.append("Public ID ");
