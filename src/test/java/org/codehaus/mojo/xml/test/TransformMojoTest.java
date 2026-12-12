@@ -33,6 +33,7 @@ import java.io.Reader;
 import java.io.StringReader;
 import java.io.StringWriter;
 import java.lang.reflect.InvocationTargetException;
+import java.nio.charset.StandardCharsets;
 import java.util.Arrays;
 import java.util.List;
 
@@ -207,8 +208,8 @@ class TransformMojoTest extends AbstractXmlMojoTestCase {
     }
 
     private String read(File file) throws IOException {
-        final StringBuffer sb = new StringBuffer();
-        final Reader reader = new InputStreamReader(new FileInputStream(file), "UTF-8");
+        final StringBuilder sb = new StringBuilder();
+        final Reader reader = new InputStreamReader(new FileInputStream(file), StandardCharsets.UTF_8);
         final char[] buffer = new char[4096];
         for (; ; ) {
             final int res = reader.read(buffer);
