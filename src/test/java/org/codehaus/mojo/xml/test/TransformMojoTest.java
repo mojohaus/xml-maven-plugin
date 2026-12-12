@@ -40,6 +40,7 @@ import java.util.List;
 import org.apache.maven.api.plugin.testing.MojoExtension;
 import org.apache.maven.plugin.MojoExecutionException;
 import org.apache.maven.plugin.logging.Log;
+import org.apache.xalan.processor.TransformerFactoryImpl;
 import org.codehaus.mojo.xml.TransformMojo;
 import org.codehaus.mojo.xml.transformer.TransformationSet;
 import org.codehaus.plexus.components.io.filemappers.FileExtensionMapper;
@@ -254,8 +255,7 @@ class TransformMojoTest extends AbstractXmlMojoTestCase {
                 + "</xsl:stylesheet>\n";
         final StringWriter sw = new StringWriter();
         final Transformer t = TransformMojo.newTransformerFactory(
-                        org.apache.xalan.processor.TransformerFactoryImpl.class.getName(),
-                        getClass().getClassLoader())
+                        TransformerFactoryImpl.class.getName(), getClass().getClassLoader())
                 .newTransformer(new StreamSource(new StringReader(xsl)));
         t.setOutputProperty(OutputKeys.OMIT_XML_DECLARATION, "yes");
         t.transform(new DOMSource(contextNode), new StreamResult(sw));

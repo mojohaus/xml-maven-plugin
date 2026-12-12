@@ -1,5 +1,6 @@
 package org.codehaus.mojo.xml;
 
+import java.io.ByteArrayOutputStream;
 import java.io.InputStream;
 import java.io.OutputStream;
 import java.net.InetAddress;
@@ -17,6 +18,7 @@ import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
+import org.mockito.ArgumentMatchers;
 import org.w3c.dom.ls.LSInput;
 import org.xml.sax.InputSource;
 
@@ -109,7 +111,7 @@ class ResolverCacheTest {
     }
 
     private static byte[] readAll(InputStream stream) throws Exception {
-        java.io.ByteArrayOutputStream buffer = new java.io.ByteArrayOutputStream();
+        ByteArrayOutputStream buffer = new ByteArrayOutputStream();
         byte[] chunk = new byte[1024];
         int read;
         while ((read = stream.read(chunk)) != -1) {
@@ -121,7 +123,7 @@ class ResolverCacheTest {
     /** A resolver whose resource manager hands every name back as a URL, as the URL loader of the plugin does. */
     private static Resolver newResolver(Path dir, boolean cache) throws Exception {
         ResourceManager locator = mock(ResourceManager.class);
-        when(locator.getResource(org.mockito.ArgumentMatchers.anyString())).thenAnswer(invocation -> {
+        when(locator.getResource(ArgumentMatchers.anyString())).thenAnswer(invocation -> {
             PlexusResource resource = mock(PlexusResource.class);
             when(resource.getURL()).thenReturn(new URL((String) invocation.getArgument(0)));
             return resource;
