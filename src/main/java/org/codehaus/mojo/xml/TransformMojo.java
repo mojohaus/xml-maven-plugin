@@ -242,7 +242,7 @@ public class TransformMojo extends AbstractXmlMojo {
     }
 
     private static String getAllExMsgs(Throwable ex, boolean includeExName) {
-        StringBuffer sb = new StringBuffer((includeExName ? ex.toString() : ex.getLocalizedMessage()));
+        StringBuilder sb = new StringBuilder((includeExName ? ex.toString() : ex.getLocalizedMessage()));
         while ((ex = ex.getCause()) != null) {
             sb.append("\nCaused by: " + ex.toString());
         }

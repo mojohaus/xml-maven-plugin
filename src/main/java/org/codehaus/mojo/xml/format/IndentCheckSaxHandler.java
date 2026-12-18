@@ -5,6 +5,7 @@ import javax.xml.parsers.SAXParser;
 import java.io.File;
 import java.io.IOException;
 import java.io.StringReader;
+import java.util.ArrayDeque;
 import java.util.Deque;
 
 import org.xml.sax.Attributes;
@@ -100,7 +101,7 @@ public class IndentCheckSaxHandler extends DefaultHandler {
     private Locator locator;
 
     /** The element stack */
-    private Deque<IndentCheckSaxHandler.ElementEntry> stack = new java.util.ArrayDeque<>();
+    private Deque<IndentCheckSaxHandler.ElementEntry> stack = new ArrayDeque<>();
 
     /** The {@link XmlFormatViolationHandler} for reporting found violations */
     private final XmlFormatViolationHandler violationHandler;
