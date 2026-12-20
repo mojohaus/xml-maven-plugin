@@ -33,12 +33,14 @@ import java.io.Reader;
 import java.io.StringReader;
 import java.io.StringWriter;
 import java.lang.reflect.InvocationTargetException;
+import java.nio.charset.StandardCharsets;
 import java.util.Arrays;
 import java.util.List;
 
 import org.apache.maven.api.plugin.testing.MojoExtension;
 import org.apache.maven.plugin.MojoExecutionException;
 import org.apache.maven.plugin.logging.Log;
+import org.apache.xalan.processor.TransformerFactoryImpl;
 import org.codehaus.mojo.xml.TransformMojo;
 import org.codehaus.mojo.xml.transformer.TransformationSet;
 import org.codehaus.plexus.components.io.filemappers.FileExtensionMapper;
@@ -207,8 +209,8 @@ class TransformMojoTest extends AbstractXmlMojoTestCase {
     }
 
     private String read(File file) throws IOException {
-        final StringBuffer sb = new StringBuffer();
-        final Reader reader = new InputStreamReader(new FileInputStream(file), "UTF-8");
+        final StringBuilder sb = new StringBuilder();
+        final Reader reader = new InputStreamReader(new FileInputStream(file), StandardCharsets.UTF_8);
         final char[] buffer = new char[4096];
         for (; ; ) {
             final int res = reader.read(buffer);
@@ -253,8 +255,7 @@ class TransformMojoTest extends AbstractXmlMojoTestCase {
                 + "</xsl:stylesheet>\n";
         final StringWriter sw = new StringWriter();
         final Transformer t = TransformMojo.newTransformerFactory(
-                        org.apache.xalan.processor.TransformerFactoryImpl.class.getName(),
-                        getClass().getClassLoader())
+                        TransformerFactoryImpl.class.getName(), getClass().getClassLoader())
                 .newTransformer(new StreamSource(new StringReader(xsl)));
         t.setOutputProperty(OutputKeys.OMIT_XML_DECLARATION, "yes");
         t.transform(new DOMSource(contextNode), new StreamResult(sw));
