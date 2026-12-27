@@ -1,8 +1,5 @@
 # Agent guide for xml-maven-plugin
 
-This file is for automated agents and human contributors working on this repository. It records
-what the code and the POMs do not make obvious.
-
 ## Layout
 
 - One module with three goals in `org.codehaus.mojo.xml`: `validate` (`ValidateMojo`, bound to
@@ -17,13 +14,15 @@ what the code and the POMs do not make obvious.
 
 - On a local build Spotless applies the formatting; it also reformats Markdown, so run
   `mvn spotless:apply` after editing the README or this file.
-- The parent, `mojo-parent`, sets `maven.compiler.release` to 8, so main code must use the Java 8
-  API.
+- Use the Java 8 API in main code (`mojo-parent` sets `maven.compiler.release` to 8).
 - The plugin compiles against the Maven 3.9.x line (`mavenVersion`) and declares a literal
   `<prerequisites><maven>`; keep the two apart, so raising `mavenVersion` does not raise the
   prerequisite.
 
 ## Unit tests
+
+For transformation fixes, identify the processor and give a minimal XML input and stylesheet. Assert
+the transformed output.
 
 - Unit tests use JUnit 5. `ValidateMojoTest`, `TransformMojoTest` and `CheckFormatMojoTest` extend
   `AbstractXmlMojoTestCase`, which carries `@ProjectMojoTest` and builds the mojo from a project
@@ -47,8 +46,7 @@ what the code and the POMs do not make obvious.
 
   The tests have no `setup-*` projects.
 
-- They run in parallel, one per CPU core (`invoker.parallelThreads` 1C), so a test must not depend
-  on another test's output.
+- Keep fixtures independent. Invoker runs one test per core (`invoker.parallelThreads` 1C).
 
 - The forked builds get `JAVA_TOOL_OPTIONS=-XX:TieredStopAtLevel=1 -XX:+UseSerialGC`, so every JVM
   prints a `Picked up JAVA_TOOL_OPTIONS` line on stderr.
@@ -64,14 +62,11 @@ what the code and the POMs do not make obvious.
 - `.github/workflows/maven.yml` calls the MojoHaus `maven-verify.yml` workflow in `mojohaus/.github`.
   Branches in this repository build under the push event, so look
   at the push run for a pull request from a same-repository branch.
-- Pull requests are squash- or rebase-merged; merge commits are disabled. Release Drafter builds
-  the release notes from the titles and labels, so the title should describe the change for a
-  user.
+- Squash or rebase only. Release Drafter uses PR titles and labels, so describe the change for users.
 
 ## Documentation updates
 
-A change that users or contributors can notice ships with the documentation it affects, in the
-same pull request. A refactor with no visible effect needs none.
+Update affected docs in the same PR for user or contributor changes. Internal refactors need no docs.
 
 - The goal pages are generated from the Javadoc of the mojos: describe each `@Parameter` with its
   default, its `property` name and, for a new one, `@since`. Keep the class Javadoc of a mojo
