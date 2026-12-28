@@ -94,30 +94,6 @@ public class TransformMojo extends AbstractXmlMojo {
     @Parameter(property = "xml.transformerFactory")
     private String transformerFactory;
 
-    private void setFeature(TransformerFactory pTransformerFactory, String name, Boolean value)
-            throws MojoExecutionException {
-        // Try to use the method setFeature, which isn't available until JAXP 1.3
-        Method m;
-        try {
-            m = pTransformerFactory.getClass().getMethod("setFeature", new Class[] {String.class, boolean.class});
-        } catch (NoSuchMethodException e) {
-            m = null;
-        }
-        if (m == null) {
-            // Not available, try to use setAttribute
-            pTransformerFactory.setAttribute(name, value);
-        } else {
-            try {
-                m.invoke(pTransformerFactory, new Object[] {name, value});
-            } catch (IllegalAccessException e) {
-                throw new MojoExecutionException(e.getMessage(), e);
-            } catch (InvocationTargetException e) {
-                Throwable t = e.getTargetException();
-                throw new MojoExecutionException(t.getMessage(), t);
-            }
-        }
-    }
-
     private Templates getTemplate(Resolver pResolver, Source stylesheet, TransformationSet transformationSet)
             throws MojoExecutionException, MojoFailureException {
 
@@ -137,7 +113,11 @@ public class TransformMojo extends AbstractXmlMojo {
                 if (value == null) {
                     throw new MojoFailureException("No value specified for feature " + name);
                 }
-                setFeature(tf, name, Boolean.valueOf(value));
+                try {
+                    tf.setFeature(name, Boolean.parseBoolean(value));
+                } catch (TransformerConfigurationException | RuntimeException e) {
+                    throw new MojoExecutionException(e.getMessage(), e);
+                }
             }
         }
         NameValuePair[] attributes = transformationSet.getAttributes();
